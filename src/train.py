@@ -75,6 +75,7 @@ def objective(trial, X_train, y_train, X_val, y_val):
         valid_sets=[dval],
         callbacks=[cb, lgb.log_evaluation(-1)],
     )
+    trial.set_user_attr("best_iteration", model.best_iteration)
     pred = model.predict(X_val)
     return mape(y_val.values, pred)
 
@@ -109,7 +110,8 @@ def main():
         "seed":             42,
         **best,
     }
-    n_rounds = int(study.best_trial.last_step * 1.1)
+    last_step = study.best_trial.user_attrs.get("best_iteration")
+    n_rounds = int(last_step * 1.1) if last_step else 1000
     model = lgb.train(final_params, lgb.Dataset(X_tv, y_tv),
                       num_boost_round=max(n_rounds, 300),
                       callbacks=[lgb.log_evaluation(100)])
