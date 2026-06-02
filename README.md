@@ -1,11 +1,15 @@
 # Energy Demand Forecasting
 
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](#)
+[![MAPE](https://img.shields.io/badge/test%20MAPE-0.71%25-blue)](#quick-results)
+[![RMSE](https://img.shields.io/badge/RMSE-144.6%20MW-green)](#quick-results)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://python.org)
 [![Streamlit](https://img.shields.io/badge/dashboard-Streamlit-ff4b4b)](https://streamlit.io)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](#license)
 
-End-to-end electricity demand forecasting pipeline on the AEP hourly PJM dataset — covering time-series feature engineering, LightGBM with Optuna hyperparameter tuning, and a FastAPI + Streamlit serving stack.
+End-to-end electricity demand forecasting pipeline on the AEP hourly PJM dataset: time-series feature engineering, Optuna-tuned LightGBM, held-out 2018 evaluation, and a FastAPI + Streamlit serving stack.
+
+**Result callout:** Optuna-tuned LightGBM achieves **0.71% MAPE** and **144.6 MW RMSE** on the fully held-out 2018 test year.
 
 **Dataset:** [AEP Hourly Energy Consumption — PJM](https://www.kaggle.com/datasets/robikscube/hourly-energy-consumption) — 14 years of hourly demand readings (2004–2018) from the AEP region of the PJM Interconnection.
 
